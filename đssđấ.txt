@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Không Ðu?c Xem — H?p Quà</title>
+  <style>
+    :root{
+      --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    body{
+      background: radial-gradient(circle at 10% 10%, #ff8a00 0%, transparent 10%),
+                  linear-gradient(135deg,var(--bg1), var(--bg2) 40%, var(--bg3));
+      display:flex;align-items:center;justify-content:center;gap:32px;flex-direction:column;color:white;
+      overflow:hidden;
+    }
+
+    .stage{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+
+    /* Gift box */
+    .gift{
+      width:220px;height:200px;border-radius:12px;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(180deg,#ff4571 0%, #d42b6a 100%);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 0 40px rgba(255,69,113,0.12) inset;
+      transform: perspective(800px) rotateX(6deg) rotateY(-6deg);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .gift:hover{transform: perspective(800px) rotateX(10deg) rotateY(-2deg) scale(1.03);}
+
+    .ribbon{
+      position:absolute;left:50%;transform:translateX(-50%);top:10px;width:70%;height:28px;background:linear-gradient(90deg,#fff9,#fff2);border-radius:8px;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+    }
+    .ribbon:after{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%) rotate(25deg);width:18px;height:30px;background:linear-gradient(180deg,#fff,#ffe6);border-radius:3px}
+    .ribbon:before{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(-25deg);width:18px;height:30px;background:linear-gradient(180deg,#fff,#ffe6);border-radius:3px}
+
+    .label{
+      position:absolute;bottom:14px;background:rgba(0,0,0,0.18);padding:8px 12px;border-radius:8px;font-weight:700;letter-spacing:0.6px;backdrop-filter: blur(4px);
+    }
+
+    /* Sparkles */
+    .sparkle{position:absolute;border-radius:50%;width:8px;height:8px;opacity:0;pointer-events:none;}
+
+    /* Big reveal overlay */
+    .overlay{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center, rgba(255,255,255,0.06), rgba(0,0,0,0.8));backdrop-filter: blur(3px);opacity:0;pointer-events:none;transition:opacity .25s ease;
+    }
+    .overlay.show{opacity:1;pointer-events:auto}
+    .message{
+      padding:36px 48px;border-radius:20px;max-width:90%;text-align:center;transform:translateY(20px);transition:transf
